@@ -107,21 +107,21 @@ function GenerateInner() {
     }
   };
 
-  if (!user) return <p className="text-center mt-20">يجب تسجيل الدخول أولاً</p>;
+  if (!user) return <p className="text-center mt-20 text-white">يجب تسجيل الدخول أولاً</p>;
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-black gold-text mb-2">{subject?.name}</h1>
-      <p className="text-white/70 mb-8">{topic} — {words} كلمة</p>
+      <h1 className="text-3xl font-black red-text mb-2">{subject?.name}</h1>
+      <p className="text-gray-400 mb-8">{topic} — {words} كلمة</p>
 
       {!result && (
-        <div className="glass p-6 space-y-5">
-          <h3 className="text-xl font-bold text-[#D4AF37]">بيانات الفريق</h3>
+        <div className="card space-y-5">
+          <h3 className="text-xl font-bold red-text">بيانات الفريق</h3>
           <div>
-            <label className="block mb-2">عدد أفراد المجموعة:</label>
+            <label className="block mb-2 text-gray-300">عدد أفراد المجموعة:</label>
             <div className="flex gap-2">
               {[3, 4, 5, 6].map((n) => (
-                <button key={n} onClick={() => updateTeamCount(n)} className={`flex-1 py-2 rounded-lg ${teamCount === n ? "btn-gold" : "glass"}`}>{n}</button>
+                <button key={n} onClick={() => updateTeamCount(n)} className={`flex-1 py-2 rounded-lg transition ${teamCount === n ? "btn-red" : "btn-outline"}`}>{n}</button>
               ))}
             </div>
           </div>
@@ -133,23 +133,23 @@ function GenerateInner() {
           <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           <input placeholder="اسم المجموعة (اختياري)" value={groupName} onChange={(e) => setGroupName(e.target.value)} />
 
-          {error && <p className="text-red-400">{error}</p>}
-          <button onClick={handleGenerate} disabled={loading} className="btn-gold w-full text-lg disabled:opacity-50">
+          {error && <p className="text-red-500 font-bold">{error}</p>}
+          <button onClick={handleGenerate} disabled={loading} className="btn-red w-full text-lg disabled:opacity-50">
             {loading ? "جاري التوليد..." : "🚀 توليد البحث"}
           </button>
-          {progress && <p className="text-center text-[#D4AF37] animate-pulse">{progress}</p>}
+          {progress && <p className="text-center text-red-400 animate-pulse">{progress}</p>}
         </div>
       )}
 
       {result && (
-        <div className="glass p-6">
-          <h2 className="text-2xl font-bold gold-text mb-4">✅ تم توليد البحث</h2>
+        <div className="card">
+          <h2 className="text-2xl font-bold red-text mb-4">✅ تم توليد البحث</h2>
           <div className="bg-white text-black p-6 rounded-lg max-h-[70vh] overflow-y-auto whitespace-pre-wrap">
             {result.content}
           </div>
           <div className="flex gap-3 mt-6">
-            <button onClick={() => exportResearchToWord(result)} className="btn-gold flex-1">⬇️ تحميل Word</button>
-            <button onClick={() => { navigator.clipboard.writeText(result.content); alert("تم النسخ"); }} className="glass flex-1 py-3 rounded-xl">📋 نسخ</button>
+            <button onClick={() => exportResearchToWord(result)} className="btn-red flex-1">⬇️ تحميل Word</button>
+            <button onClick={() => { navigator.clipboard.writeText(result.content); alert("تم النسخ"); }} className="btn-outline flex-1 py-3">📋 نسخ</button>
           </div>
         </div>
       )}
@@ -158,5 +158,5 @@ function GenerateInner() {
 }
 
 export default function Generate() {
-  return <Suspense fallback={<p className="text-center mt-20">جاري التحميل...</p>}><GenerateInner /></Suspense>;
+  return <Suspense fallback={<p className="text-center mt-20 text-white">جاري التحميل...</p>}><GenerateInner /></Suspense>;
 }
