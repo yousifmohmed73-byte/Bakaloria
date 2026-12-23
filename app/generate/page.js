@@ -35,26 +35,53 @@ function GenerateInner() {
     setTeam(Array(n).fill("").map((_, i) => team[i] || ""));
   };
 
-  const checkAllowance = async () => {
-    const settingsSnap = await getDoc(doc(db, "settings", "global"));
-    const settings = settingsSnap.exists() ? settingsSnap.data() : { freeEnabled: true, paidEnabled: true, freePerSubject: 3 };
-    const used = profile?.freeUsed?.[subjectId] || 0;
-
-    if (settings.freeEnabled && used < settings.freePerSubject) return { type: "free" };
-    if (settings.paidEnabled && (profile?.points || 0) > 0) return { type: "paid" };
-    if (!settings.paidEnabled) return { type: "blocked", reason: "النظام المدفوع متوقف حالياً" };
-    return { type: "need_pay" };
-  };
-
   const handleGenerate = async () => {
+    console.log("🔥 الزر اشتغل");
     setError("");
-    const allow = await checkAllowance();
-    if (allow.type === "need_pay") return router.push("/pay");
-    if (allow.type === "blocked") return setError(allow.reason);
+    setProgress("بدأ التوليد...");
 
-    setLoading(true);
-    setProgress("جاري تجهيز البرومبت...");
     try {
+      console.log("user:", user);
+      console.log("subject:", subject);
+      console.log("topic:", topic);
+
+      if (!user) {
+        setError("يجب تسجيل الدخول");
+        return;
+      }
+      if (!subject) {
+        setError("المادة غير موجودة");
+        return;
+      }
+      if (!topic) {
+        setError("الموضوع غير موجود");
+        return;
+      }
+
+      // 1) هل مسموح؟
+      const settingsSnap = await getDoc(doc(db, "settings", "global"));
+      const settings = settingsSnap.exists()
+        ? settingsSnap.data()
+        : { freeEnabled: true, paidEnabled: true, freePerSubject: 3 };
+      const used = profile?.freeUsed?.[subjectId] || 0;
+
+      console.log("settings:", settings, "used:", used);
+
+      let allowType = "";
+      if (settings.freeEnabled && used < settings.freePerSubject) allowType = "free";
+      else if (settings.paidEnabled && (profile?.points || 0) > 0) allowType = "paid";
+      else if (!settings.paidEnabled) {
+        setError("النظام المدفوع متوقف حالياً");
+        return;
+      } else {
+        router.push("/pay");
+        return;
+      }
+
+      console.log("allowType:", allowType);
+
+      // 2) البرومبت
+      setProgress("جاري تجهيز البرومبت...");
       const prompt = buildResearchPrompt({
         subjectName: subject.name,
         topic,
@@ -65,16 +92,23 @@ function GenerateInner() {
         startDate,
         groupName,
       });
+      console.log("prompt:", prompt);
 
+      // 3) طلب التوليد
+      setLoading(true);
       setProgress("جاري توليد البحث... (قد يستغرق دقيقة)");
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt }),
       });
+      console.log("res status:", res.status);
       const data = await res.json();
+      console.log("data:", data);
+
       if (!res.ok) throw new Error(data.error || "فشل التوليد");
 
+      // 4) حفظ البحث
       const researchRef = await addDoc(collection(db, "users", user.uid, "researches"), {
         subjectId,
         subjectName: subject.name,
@@ -89,19 +123,34 @@ function GenerateInner() {
         provider: data.provider,
         createdAt: serverTimestamp(),
       });
+      console.log("research saved:", researchRef.id);
 
+      // 5) خصم الفرصة
       const updates = {};
-      if (allow.type === "free") {
-        updates[`freeUsed.${subjectId}`] = (profile?.freeUsed?.[subjectId] || 0) + 1;
+      if (allowType === "free") {
+        updates[`freeUsed.${subjectId}`] = used + 1;
       } else {
         updates.points = increment(-1);
       }
       await updateDoc(doc(db, "users", user.uid), updates);
+      console.log("user updated");
 
-      setResult({ id: researchRef.id, content: data.text, topic, subjectName: subject.name, team: team.filter(Boolean), supervisor, school, startDate, groupName });
+      // 6) عرض النتيجة
+      setResult({
+        id: researchRef.id,
+        content: data.text,
+        topic,
+        subjectName: subject.name,
+        team: team.filter(Boolean),
+        supervisor,
+        school,
+        startDate,
+        groupName,
+      });
       setProgress("");
     } catch (err) {
-      setError(err.message);
+      console.error("err:", err);
+      setError("خطأ: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -133,9 +182,9 @@ function GenerateInner() {
           <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           <input placeholder="اسم المجموعة (اختياري)" value={groupName} onChange={(e) => setGroupName(e.target.value)} />
 
-          {error && <p className="text-red-500 font-bold">{error}</p>}
+          {error && <p className="text-red-500 font-bold p-3 bg-red-900/30 rounded-lg">⚠️ {error}</p>}
           <button onClick={handleGenerate} disabled={loading} className="btn-red w-full text-lg disabled:opacity-50">
-            {loading ? "جاري التوليد..." : "🚀 توليد البحث"}
+            {loading ? "⏳ جاري التوليد..." : "🚀 توليد البحث"}
           </button>
           {progress && <p className="text-center text-red-400 animate-pulse">{progress}</p>}
         </div>
