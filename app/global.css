@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #D4AF37;
+  --royal: #1E3A8A;
+}
+
+body {
+  background: radial-gradient(circle at 20% 0%, #121212 0%, #07070A 45%, #000 100%);
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.18);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+}
+
+.gold-text {
+  background: linear-gradient(135deg,#f8e7a1,#d4af37,#b8860b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg,#f8e7a1,#d4af37,#b8860b);
+  color: #0a0a0a;
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 12px 24px;
+  transition: 0.25s;
+  box-shadow: 0 8px 30px rgba(212,175,55,0.25);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(212,175,55,0.4);
+}
+
+input, textarea, select {
+  background: #0d0d10;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #fff;
+  width: 100%;
+  transition: 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #D4AF37;
+  outline: none;
+}
