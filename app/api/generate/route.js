@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 
-async function callGemini(prompt) {
+async function callGemini(prompt, model = "gemini-2.0-flash") {
   const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error("GEMINI_API_KEY مش موجود");
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -13,49 +14,35 @@ async function callGemini(prompt) {
       }),
     }
   );
-  if (!res.ok) throw new Error("Gemini failed: " + res.status);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error("Gemini " + model + " failed: " + res.status + " " + errText);
+  }
   const data = await res.json();
   return data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
-}
-
-async function callOpenAI(prompt) {
-  const key = process.env.OPENAI_API_KEY;
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
-    },
-    body: JSON.stringify({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: "أنت خبير في كتابة المشروعات البحثية المصرية." },
-        { role: "user", content: prompt },
-      ],
-      temperature: 0.7,
-      max_tokens: 8000,
-    }),
-  });
-  if (!res.ok) throw new Error("OpenAI failed: " + res.status);
-  const data = await res.json();
-  return data?.choices?.[0]?.message?.content || "";
 }
 
 export async function POST(req) {
   try {
     const { prompt } = await req.json();
-    let text = "";
-    let provider = "gemini";
 
+    // جرّب Gemini 2.0 الأول
     try {
-      text = await callGemini(prompt);
-    } catch {
-      provider = "openai";
-      text = await callOpenAI(prompt);
+      const text = await callGemini(prompt, "gemini-2.0-flash");
+      if (text) return NextResponse.json({ text, provider: "gemini-2.0" });
+    } catch (e) {
+      console.error("2.0 failed:", e.message);
     }
 
-    if (!text) throw new Error("Empty response");
-    return NextResponse.json({ text, provider });
+    // لو فشل، جرّب Gemini 1.5
+    try {
+      const text = await callGemini(prompt, "gemini-1.5-flash");
+      if (text) return NextResponse.json({ text, provider: "gemini-1.5" });
+    } catch (e) {
+      console.error("1.5 failed:", e.message);
+    }
+
+    throw new Error("Gemini مش راضي يرد — استنى دقيقة وجرب تاني");
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
