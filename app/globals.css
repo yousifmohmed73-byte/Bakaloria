@@ -5,44 +5,47 @@
 :root {
   --red: #C8102E;
   --red-dark: #8B0000;
-  --offwhite: #F5F3EE;
-  --gray-dark: #1a1a1a;
+  --black: #0A0A0A;
+  --black-soft: #141414;
 }
 
 body {
-  background: #F5F3EE;
-  color: #1a1a1a;
+  background: #0A0A0A;
+  color: #F5F5F5;
   min-height: 100vh;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #e5e0d5;
-  border-radius: 20px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
   transition: all 0.3s ease;
 }
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(200,16,46,0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(200,16,46,0.25);
+  border-color: #C8102E;
 }
 
 .btn-red {
   background: linear-gradient(135deg, #C8102E, #8B0000);
   color: #fff;
   font-weight: 700;
-  border-radius: 14px;
-  padding: 14px 28px;
+  border-radius: 12px;
+  padding: 13px 26px;
   transition: all 0.25s ease;
-  box-shadow: 0 6px 20px rgba(200,16,46,0.25);
+  box-shadow: 0 4px 18px rgba(200,16,46,0.35);
   border: none;
   cursor: pointer;
+  display: inline-block;
+  text-align: center;
 }
 .btn-red:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(200,16,46,0.4);
+  box-shadow: 0 8px 28px rgba(200,16,46,0.5);
 }
 .btn-red:active {
   transform: scale(0.97);
@@ -53,10 +56,12 @@ body {
   border: 2px solid #C8102E;
   color: #C8102E;
   font-weight: 700;
-  border-radius: 14px;
-  padding: 14px 28px;
+  border-radius: 12px;
+  padding: 11px 24px;
   transition: all 0.25s ease;
   cursor: pointer;
+  display: inline-block;
+  text-align: center;
 }
 .btn-outline:hover {
   background: #C8102E;
@@ -72,11 +77,11 @@ body {
 }
 
 input, textarea, select {
-  background: #fff;
-  border: 1px solid #d5cfc0;
-  border-radius: 12px;
-  padding: 14px 18px;
-  color: #1a1a1a;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: #F5F5F5;
   width: 100%;
   transition: all 0.2s;
   font-size: 15px;
@@ -84,7 +89,7 @@ input, textarea, select {
 input:focus, textarea:focus, select:focus {
   border-color: #C8102E;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(200,16,46,0.1);
+  box-shadow: 0 0 0 3px rgba(200,16,46,0.15);
 }
 
 button {
@@ -93,24 +98,24 @@ button {
 
 .side-nav {
   position: fixed;
-  top: 90px;
-  right: 12px;
+  top: 80px;
+  right: 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   z-index: 40;
 }
 .side-nav a {
-  font-size: 12px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid #e5e0d5;
-  color: #666;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  color: #aaa;
   text-decoration: none;
   transition: all 0.2s;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
 }
 .side-nav a:hover, .side-nav a.active {
   background: #C8102E;
