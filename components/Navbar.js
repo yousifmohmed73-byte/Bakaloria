@@ -6,23 +6,17 @@ import { auth } from "@/lib/firebase";
 
 export default function Navbar() {
   const { user, profile } = useAuth();
+  if (!user) return null;
 
   return (
-    <nav className="sticky top-0 z-50 glass mx-3 mt-3 px-5 py-3 flex items-center justify-between">
-      <Link href="/" className="text-2xl font-black gold-text">بكالوريا برو</Link>
+    <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 px-5 py-3 flex items-center justify-between shadow-sm">
+      <Link href="/" className="text-xl font-black red-text">بكالوريا برو</Link>
       <div className="flex items-center gap-4">
-        {user ? (
-          <>
-            <Link href="/dashboard" className="text-white/80 hover:text-[#D4AF37]">حسابي</Link>
-            <span className="text-[#D4AF37] font-bold">💎 {profile?.points || 0}</span>
-            <button onClick={() => signOut(auth)} className="btn-gold text-sm">خروج</button>
-          </>
-        ) : (
-          <>
-            <Link href="/login" className="text-white/80 hover:text-[#D4AF37]">دخول</Link>
-            <Link href="/register" className="btn-gold text-sm">تسجيل</Link>
-          </>
-        )}
+        <span className="text-sm text-gray-600">💎 {profile?.points || 0}</span>
+        <Link href="/dashboard" className="text-sm text-gray-700 hover:text-red-600">حسابي</Link>
+        <button onClick={() => signOut(auth)} className="btn-outline text-sm py-2 px-4">
+          خروج
+        </button>
       </div>
     </nav>
   );
