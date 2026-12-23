@@ -1,37 +1,74 @@
+"use client";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useAuth } from "@/components/AuthProvider";
+import { SUBJECTS } from "@/lib/subjects";
+
 export default function Home() {
-  const subjects = [
-    { id: "arabic", name: "اللغة العربية", topics: 10 },
-    { id: "history", name: "التاريخ الوطني", topics: 10 },
-    { id: "cs", name: "البرمجة والذكاء الاصطناعي", topics: 10 },
-    { id: "math", name: "الرياضيات", topics: 10 },
-    { id: "physics", name: "الفيزياء", topics: 6 },
-    { id: "english", name: "اللغة الإنجليزية", topics: 10 },
-  ];
+  const { user, profile } = useAuth();
+  const [step, setStep] = useState("welcome");
 
-  return (
-    <main className="px-4 py-16 max-w-6xl mx-auto">
-      <section className="text-center mb-20">
-        <h1 className="text-5xl md:text-7xl font-black gold-text mb-6">
-          بكالوريا برو
-        </h1>
-        <p className="text-xl text-white/70 max-w-2xl mx-auto mb-10">
-          منصة ذكية لإنشاء مشروعات بحثية للصف الثاني الثانوي بنفس مواصفات وزارة التربية والتعليم.
-        </p>
-        <div className="flex gap-4 justify-center">
-          <a href="/register" className="btn-gold text-lg">ابدأ الآن</a>
-          <a href="/subjects/arabic" className="glass px-6 py-3 rounded-xl text-white/80 hover:text-[#D4AF37]">تصفح المواد</a>
+  useEffect(() => {
+    if (user) setStep("main");
+  }, [user]);
+
+  // ✅ الترحيب
+  if (step === "welcome") {
+    return (
+      <main className="min-h-screen flex items-center justify-center px-6">
+        <div className="text-center max-w-2xl">
+          <div className="text-7xl mb-6">👋</div>
+          <h1 className="text-4xl md:text-6xl font-black red-text mb-4">
+            أهلاً وسهلاً
+          </h1>
+          <p className="text-xl text-gray-600 mb-2">
+            في <span className="font-black red-text">بكالوريا برو</span>
+          </p>
+          <p className="text-lg text-gray-500 mb-10">
+            خيارك الأول لإنشاء بحثك
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/register" className="btn-red text-lg text-center">
+              إنشاء حساب
+            </Link>
+            <Link href="/login" className="btn-outline text-lg text-center">
+              تسجيل دخول
+            </Link>
+          </div>
         </div>
-      </section>
+      </main>
+    );
+  }
 
-      <section className="grid md:grid-cols-3 gap-6">
-        {subjects.map((s) => (
-          <a key={s.id} href={`/subjects/${s.id}`} className="glass p-6 hover:scale-105 transition block">
+  // ✅ بعد الدخول
+  return (
+    <main className="max-w-6xl mx-auto px-6 py-12">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-black red-text mb-3">
+          أهلاً {profile?.username || "بك"} 👋
+        </h1>
+        <p className="text-lg text-gray-600">
+          <span className="font-bold red-text">بكالوريا برو</span> — خيارك الأول لإنشاء بحثك
+        </p>
+      </div>
+
+      <div className="text-center mb-10">
+        <Link href="/subjects/arabic" className="btn-red text-lg inline-block">
+          🚀 ابدأ الآن
+        </Link>
+      </div>
+
+      <h2 className="text-2xl font-bold mb-6 text-center">اختر المادة</h2>
+      <div className="grid md:grid-cols-3 gap-5">
+        {SUBJECTS.map((s) => (
+          <Link key={s.id} href={`/subjects/${s.id}`} className="card block">
             <div className="text-4xl mb-3">📚</div>
-            <h3 className="text-xl font-bold text-[#D4AF37] mb-2">{s.name}</h3>
-            <p className="text-white/60 text-sm">{s.topics} موضوع</p>
-          </a>
+            <h3 className="text-xl font-bold red-text mb-1">{s.name}</h3>
+            <p className="text-gray-500 text-sm">{s.topics.length} موضوع</p>
+          </Link>
         ))}
-      </section>
+      </div>
     </main>
   );
 }
