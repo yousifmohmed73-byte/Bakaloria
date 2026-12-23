@@ -6,7 +6,6 @@
   --red: #C8102E;
   --red-dark: #8B0000;
   --black: #0A0A0A;
-  --black-soft: #141414;
 }
 
 body {
@@ -121,4 +120,30 @@ button {
   background: #C8102E;
   color: #fff;
   border-color: #C8102E;
+}
+
+/* Aliases للتوافق مع الكود القديم */
+.glass {
+  background: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(14px);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #C8102E, #8B0000);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 13px 26px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200,16,46,0.5);
+}
+.gold-text {
+  color: #C8102E;
 }
