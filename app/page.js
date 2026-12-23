@@ -12,16 +12,16 @@ export default function Home() {
     if (user) setStep("main");
   }, [user]);
 
-  // ✅ الترحيب
+  // الترحيب
   if (step === "welcome") {
     return (
-      <main className="min-h-screen flex items-center justify-center px-6">
+      <main className="min-h-screen flex items-center justify-center px-6 bg-black">
         <div className="text-center max-w-2xl">
           <div className="text-7xl mb-6">👋</div>
           <h1 className="text-4xl md:text-6xl font-black red-text mb-4">
             أهلاً وسهلاً
           </h1>
-          <p className="text-xl text-gray-600 mb-2">
+          <p className="text-xl text-gray-300 mb-2">
             في <span className="font-black red-text">بكالوريا برو</span>
           </p>
           <p className="text-lg text-gray-500 mb-10">
@@ -41,14 +41,14 @@ export default function Home() {
     );
   }
 
-  // ✅ بعد الدخول
+  // بعد الدخول
   return (
-    <main className="max-w-6xl mx-auto px-6 py-12">
+    <main className="max-w-6xl mx-auto px-6 py-12 bg-black min-h-screen">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-black red-text mb-3">
           أهلاً {profile?.username || "بك"} 👋
         </h1>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-gray-300">
           <span className="font-bold red-text">بكالوريا برو</span> — خيارك الأول لإنشاء بحثك
         </p>
       </div>
@@ -59,7 +59,7 @@ export default function Home() {
         </Link>
       </div>
 
-      <h2 className="text-2xl font-bold mb-6 text-center">اختر المادة</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center text-white">اختر المادة</h2>
       <div className="grid md:grid-cols-3 gap-5">
         {SUBJECTS.map((s) => (
           <Link key={s.id} href={`/subjects/${s.id}`} className="card block">
