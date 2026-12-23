@@ -23,27 +23,27 @@ export default function Dashboard() {
     })();
   }, [user]);
 
-  if (!user) return <p className="text-center mt-20">يجب تسجيل الدخول أولاً</p>;
+  if (!user) return <p className="text-center mt-20 text-white">يجب تسجيل الدخول أولاً</p>;
 
   return (
     <>
       <SideNav />
-      <main className="max-w-6xl mx-auto px-6 py-10">
+      <main className="max-w-6xl mx-auto px-6 py-10 bg-black min-h-screen">
         <h1 className="text-3xl font-black red-text mb-2">حسابي</h1>
-        <p className="text-gray-600 mb-6">أهلاً {profile?.username} 👋</p>
+        <p className="text-gray-400 mb-6">أهلاً {profile?.username} 👋</p>
 
         <div className="grid md:grid-cols-2 gap-4 mb-10">
           <div className="card">
-            <p className="text-gray-500 mb-2">💎 رصيد النقاط</p>
+            <p className="text-gray-400 mb-2">💎 رصيد النقاط</p>
             <p className="text-5xl font-black red-text">{profile?.points || 0}</p>
           </div>
           <div className="card">
-            <p className="text-gray-500 mb-2">📄 عدد الأبحاث</p>
+            <p className="text-gray-400 mb-2">📄 عدد الأبحاث</p>
             <p className="text-5xl font-black red-text">{researches.length}</p>
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold mb-4">فرصك المجانية</h2>
+        <h2 className="text-2xl font-bold mb-4 text-white">فرصك المجانية</h2>
         <div className="grid md:grid-cols-3 gap-4 mb-10">
           {SUBJECTS.map((s) => {
             const used = profile?.freeUsed?.[s.id] || 0;
@@ -51,19 +51,19 @@ export default function Dashboard() {
             return (
               <Link key={s.id} href={`/subjects/${s.id}`} className="card block">
                 <p className="font-bold red-text mb-1">{s.name}</p>
-                <p className="text-sm text-gray-500">متبقي: {left} فرصة</p>
+                <p className="text-sm text-gray-400">متبقي: {left} فرصة</p>
               </Link>
             );
           })}
         </div>
 
-        <h2 className="text-2xl font-bold mb-4">أبحاثي</h2>
+        <h2 className="text-2xl font-bold mb-4 text-white">أبحاثي</h2>
         <div className="grid md:grid-cols-2 gap-4">
           {researches.length === 0 && <p className="text-gray-500">لا توجد أبحاث بعد</p>}
           {researches.map((r) => (
             <div key={r.id} className="card">
               <p className="font-bold red-text">{r.topic}</p>
-              <p className="text-sm text-gray-500">{r.subjectName} — {r.words} كلمة</p>
+              <p className="text-sm text-gray-400">{r.subjectName} — {r.words} كلمة</p>
             </div>
           ))}
         </div>
